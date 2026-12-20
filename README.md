@@ -9,6 +9,7 @@
 [![AES-256-GCM](https://img.shields.io/badge/AES--256--GCM-256_bit-ff6f9c?style=flat-square)](#加密设计)
 [![依赖为零](https://img.shields.io/badge/dependencies-0-261e29?style=flat-square)](#快速开始)
 [![离线可用](https://img.shields.io/badge/offline-ready-82c93d?style=flat-square)](#快速开始)
+[![Windows EXE](https://img.shields.io/badge/Windows-x64_EXE-7c5cff?style=flat-square)](desktop/README.md)
 [![MIT](https://img.shields.io/badge/license-MIT-ffd15c?style=flat-square)](LICENSE)
 
 </div>
@@ -32,6 +33,14 @@ NekoSeal（猫印）是一枚**完全在浏览器里工作**的现代加密工�
 > NekoSeal v1.0 是一个有趣、认真、但对密码学审计保持诚实的本地小工具。它使用浏览器标准 Web Crypto，而不是自创密码算法；但本项目没有经过独立安全审计，不应被当作保管高价值机密或唯一备份的工具。**请把 `raw_key` 抄到安全的地方：钥匙圈丢了它，本机就再也解不开对应密文。**
 
 ## 快速开始
+
+### Windows 免安装 EXE
+
+不想打开浏览器？直接下载 **[NekoSeal v1.0.0 · Windows x64](https://github.com/GUNDAM0308/NekoSeal/releases/download/v1.0.0-windows/NekoSeal-v1.0.0-win-x64.exe)**。约 **3.68 MB 的单个原生程序**，无需安装，内嵌完整界面、六套字体和 WebView2 SDK；首次启动把资源释放到 `%LOCALAPPDATA%\NekoSeal`，之后启动和使用都不需要联网。需要 Windows 10/11 x64，以及系统自带的 **Microsoft Edge WebView2 Runtime**（Windows 11 通常已有）。
+
+SHA-256：`603833ba99971714579dc71ebb1af93a14e67dfa6a709c52119ec3504f4dcb3c`。这是**未签名**的个人项目构建，SmartScreen 可能提醒，请先核对哈希。数据位置、重建命令、许可与完整实测见 [桌面版说明](desktop/README.md)。
+
+### 浏览器方式
 
 **方式一：直接打开。** 下载或克隆本仓库，双击 [`index.html`](index.html)。不需要安装、不需要构建，也不依赖网络。已在 Microsoft Edge 中用 `file://` 实际验证，字体、生成钥匙、封印、解封均正常。
 
@@ -154,12 +163,13 @@ nekoseal/
 │  ├─ favicon.svg             粉红猫印图标
 │  └─ fonts/                  随仓库携带的 woff2 字体及各自 OFL 许可证
 ├─ docs/                      README 使用的真实页面截图
+├─ desktop/                   Windows 桌面版（win-x64 EXE + C# 外壳 / 构建脚本 / 说明）
 ├─ tests/core.test.mjs        零依赖测试：Node OpenSSL 独立对照 + 边界向量
 ├─ LICENSE                    MIT（项目代码）
 └─ README.md
 ```
 
-没有打包器、没有 `package.json`、没有运行时第三方依赖。`assets/seal.js` 暴露全局 `NekoSeal`，也可 `require()`；UI 测试与文档截图均由真实浏览器产生。
+网页版没有打包器、没有 `package.json`、没有运行时第三方依赖。`assets/seal.js` 暴露全局 `NekoSeal`，也可 `require()`；UI 测试与文档截图均由真实浏览器产生。Windows 版仅额外内嵌了 Microsoft WebView2 SDK 的托管 / 原生包装组件，不改变密码学与界面代码。
 
 ## 测试与验证
 
@@ -187,8 +197,9 @@ node tests/core.test.mjs
 | 真实浏览器端到端（Edge headless，真实 Web Crypto + IndexedDB，UI 全流程） | **237 项通过**：空串、随机 nonce、首次钥匙弹窗与焦点陷阱、复制、raw_key / 错钥匙 / 篡改 / 截断 / 非法 UTF-8、表单边界、方向切换、删除与刷新持久化、控制台零报错 |
 | 响应式、无障碍与降级（1440–360 px 七档、移动弹窗、IndexedDB 不可用会话回退） | **59 项通过**，无横向溢出 |
 | 完全离线的 `file://` 打开（Edge） | 通过：六套字体加载、生成钥匙、封印、解封还原 |
+| Windows 单文件 EXE（WebView2 实际进程，独立数据目录） | **88 项通过**：真实加解密、Windows 剪贴板、认证失败、未知钥匙、`raw_key` 回退、**彻底重启进程后持久钥匙仍能解封** |
 
-浏览器端到端脚本依赖本地 Playwright 运行环境，未作为零依赖单元测试随仓库分发；上表是发布前的实测记录。欢迎用更多浏览器与真机补充验证。
+浏览器与桌面进程的端到端脚本依赖本地 Playwright 运行环境，未作为零依赖单元测试随仓库分发；上表是发布前的实测记录。桌面版测试把一个只有 EXE 的副本放入隔离目录，以独立 `NEKOSEAL_DATA_DIR` 启动，并在结束一轮后关闭整个进程再重开验证 IndexedDB 中的不可导出 `CryptoKey`。欢迎用更多浏览器与真机补充验证。
 
 ## 安全边界与已知取舍
 
@@ -212,9 +223,11 @@ NekoSeal 的猫猫、头戴式耳机、钥匙与锁等 SVG 插画均为本页内
 - **Fredoka** — 英文字标与数字，SIL Open Font License 1.1
 - **Space Mono** — 指纹、十六进制、标签，SIL Open Font License 1.1
 
+Windows 桌面包内嵌的 Microsoft WebView2 SDK（`1.0.4402.50`）遵循其 BSD 风格再分发许可；许可与第三方声明随附于 [`desktop/licenses/`](desktop/licenses/)。运行时 WebView2 Runtime 由用户系统提供，不随 EXE 捆绑。
+
 ## 许可
 
-项目代码与原创插画以 [MIT License](LICENSE) 发布。字体文件遵循各自的 SIL Open Font License 1.1（详见对应许可证原文）。
+项目代码与原创插画以 [MIT License](LICENSE) 发布。字体文件遵循各自的 SIL Open Font License 1.1，Microsoft WebView2 SDK 组件遵循其随附许可（详见对应许可证原文）。
 
 ---
 
