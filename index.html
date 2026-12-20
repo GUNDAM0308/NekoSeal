@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NekoSeal 猫印：极简无损加密器。用 AES-256-GCM 把一句话封进 Base64 密文，只在本机加密、解密与保管密钥。">
+  <meta name="theme-color" content="#f7f1e5">
+  <title>NekoSeal 猫印 · 极简无损加密器</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/seal.js" defer></script>
+  <script src="assets/vault.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body data-direction="encrypt" data-vault="pending">
+  <a class="skip-link" href="#studio">跳到封印台</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="NekoSeal 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" focusable="false" aria-hidden="true">
+            <path d="M5 16V9.5L11.5 13.4A13 13 0 0 1 18 12a13 13 0 0 1 6.5 1.4L31 9.5V16c1.3 2 2 4.2 2 6.7C33 29 26.5 33 18 33S3 29 3 22.7C3 20.2 3.7 18 5 16Z" fill="currentColor" stroke="#261e29" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M11 24.5c0-4.4 3.1-7.6 7-7.6s7 3.2 7 7.6c0 2.3-1.8 3.8-3.5 3.8s-2.5-1.4-3.5-1.4-1.8 1.4-3.5 1.4S11 26.8 11 24.5Z" fill="#261e29"/>
+            <circle cx="15.6" cy="22.8" r="1.25" fill="currentColor"/>
+            <circle cx="20.4" cy="22.8" r="1.25" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">Neko<em>Seal</em></span>
+        <span class="brand-ver">v1.0</span>
+      </a>
+
+      <nav class="main-nav" aria-label="页面导航">
+        <a href="#studio"><span>01</span>封印台</a>
+        <a href="#keyring"><span>02</span>钥匙圈</a>
+        <a href="#anatomy"><span>03</span>拆解</a>
+        <a href="#reference"><span>04</span>速查</a>
+      </nav>
+
+      <span class="local-badge"><i aria-hidden="true"></i>只在本机运行</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">✦</span>NEKOSEAL · 极简无损加密器</p>
+        <h1 id="hero-title">把一句话，<br>锁进<span class="title-accent">秘密</span>。</h1>
+        <p class="hero-lead" id="hero-lead">这是 <strong>NekoSeal 猫印</strong>，一枚只住在本机的 AES-256-GCM 小封印。输入一句话，它会变成一串 <span class="lead-mono">Base64</span> 密文；用同一把钥匙，就能把原文<span class="lead-em">一字不差</span>地带回来。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#studio">
+            <span id="hero-cta-text">去封印一句</span>
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#anatomy">看看它怎么锁</a>
+        </div>
+        <ul class="hero-facts" aria-label="加密器特点">
+          <li><strong>256<small> bit</small></strong><span>随机密钥<br>AES-256-GCM</span></li>
+          <li><strong>128<small> bit</small></strong><span>认证标签<br>改一个字就露馅</span></li>
+          <li><strong>0</strong><span>条上传<br>原文只留在本机</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-art">
+        <div class="hero-stage">
+          <p class="hero-chat" aria-hidden="true"><span id="hero-chat-text">锁好啦！</span></p>
+          <svg class="hero-svg" viewBox="0 0 520 520" role="img" aria-labelledby="hero-art-title hero-art-desc">
+            <title id="hero-art-title">戴着小猫耳的一把奶油色挂锁</title>
+            <desc id="hero-art-desc">挂锁闭着眼守秘密；切换到解封方向，锁扣会打开，小猫也会开心地笑。</desc>
+            <defs>
+              <pattern id="sealDots" width="26" height="26" patternUnits="userSpaceOnUse">
+                <circle cx="4" cy="4" r="1.7" fill="#261e29" opacity=".2"/>
+              </pattern>
+              <clipPath id="sealStageClip"><rect x="20" y="20" width="480" height="480" rx="46"/></clipPath>
+            </defs>
+
+            <!-- coloured stage -->
+            <rect x="20" y="20" width="480" height="480" rx="46" fill="var(--hero-bg, #ffd15c)"/>
+            <rect x="20" y="20" width="480" height="480" rx="46" fill="url(#sealDots)" clip-path="url(#sealStageClip)"/>
+            <circle cx="260" cy="266" r="192" fill="var(--hero-sun, #ffe9d2)" stroke="#261e29" stroke-width="4"/>
+            <circle cx="260" cy="266" r="176" fill="none" stroke="#261e29" stroke-width="2.4" stroke-dasharray="2 13" stroke-linecap="round" opacity=".23"/>
+
+            <!-- sparkles and paw confetti -->
+            <path d="M86 84 Q90 103 109 108 Q90 113 86 132 Q82 113 63 108 Q82 103 86 84Z" fill="#fffaf1" stroke="#261e29" stroke-width="3.4" stroke-linejoin="round"/>
+            <path d="M438 90 Q442 105 456 109 Q442 113 438 128 Q434 113 420 109 Q434 105 438 90Z" fill="#fffaf1" stroke="#261e29" stroke-width="3.2" stroke-linejoin="round"/>
+            <path d="M448 386 Q452 399 464 403 Q452 407 448 420 Q444 407 432 403 Q444 399 448 386Z" fill="#fffaf1" stroke="#261e29" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="78" cy="184" r="5" fill="#261e29" opacity=".5"/>
+            <circle cx="457" cy="208" r="4" fill="#261e29" opacity=".42"/>
+            <g fill="#261e29" opacity=".28" transform="translate(44 368) rotate(-12)">
+              <circle cx="14" cy="8" r="5"/><circle cx="27" cy="2" r="4"/><circle cx="40" cy="8" r="5"/><ellipse cx="27" cy="21" rx="14" ry="10"/>
+            </g>
+            <g fill="#fffaf1" stroke="#261e29" stroke-width="3.2" stroke-linecap="round">
+              <path d="M89 352 l14 14 M103 352 l-14 14" transform="rotate(10 96 359)"/>
+              <path d="M426 318 l11 11 M437 318 l-11 11" transform="rotate(-15 431.5 323.5)"/>
+            </g>
+            <path d="M92 286 q8 11 0 22 q-8 -11 0 -22Z" fill="var(--hero-bud, #ff9cb1)" stroke="#261e29" stroke-width="2.6"/>
+
+            <!-- ears behind the lock body -->
+            <path d="M171 218 L160 132 Q158 117 173 123 L245 165 Z" fill="var(--hero-body, #fff4e6)" stroke="#261e29" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M349 218 L360 132 Q362 117 347 123 L275 165 Z" fill="var(--hero-body, #fff4e6)" stroke="#261e29" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M178 152 L174 198 L222 169 Z" fill="var(--hero-ear, #ffb4c5)" stroke="#261e29" stroke-width="3.6" stroke-linejoin="round"/>
+            <path d="M342 152 L346 198 L298 169 Z" fill="var(--hero-ear, #ffb4c5)" stroke="#261e29" stroke-width="3.6" stroke-linejoin="round"/>
+
+            <!-- shackle -->
+            <g class="shackle-closed">
+              <path d="M188 206 V143 C188 69 332 69 332 143 V206" fill="none" stroke="#261e29" stroke-width="38" stroke-linecap="round"/>
+              <path d="M188 206 V143 C188 69 332 69 332 143 V206" fill="none" stroke="var(--shackle, #ff8fae)" stroke-width="26" stroke-linecap="round"/>
+              <path d="M194 128 C208 92 249 85 276 87" fill="none" stroke="#fffaf1" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+            </g>
+            <g class="shackle-open">
+              <path d="M188 206 V143 C188 69 332 69 332 143 V166" fill="none" stroke="#261e29" stroke-width="38" stroke-linecap="round"/>
+              <path d="M188 206 V143 C188 69 332 69 332 143 V166" fill="none" stroke="var(--shackle, #bfa7ff)" stroke-width="26" stroke-linecap="round"/>
+              <path d="M194 128 C208 92 249 85 276 87" fill="none" stroke="#fffaf1" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+              <path d="M359 212 Q371 192 390 186" fill="none" stroke="#261e29" stroke-width="5" stroke-linecap="round"/>
+              <path d="M380 164 l6 13 14 2 -10 10 2 14 -12 -7 -13 7 2 -14 -10 -10 14 -2 Z" fill="var(--hero-bud, #bfa7ff)" stroke="#261e29" stroke-width="3" stroke-linejoin="round"/>
+            </g>
+
+            <!-- cat-eared lock body -->
+            <rect x="145" y="188" width="230" height="228" rx="60" fill="var(--hero-body, #fff4e6)" stroke="#261e29" stroke-width="5.2"/>
+            <path d="M171 236 Q164 251 166 271" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".65"/>
+            <path d="M164 210 L169 226 M356 210 L351 226" fill="none" stroke="var(--hero-ear, #ffb4c5)" stroke-width="6" stroke-linecap="round"/>
+
+            <!-- whiskers -->
+            <g fill="none" stroke="#261e29" stroke-width="3.6" stroke-linecap="round" opacity=".8">
+              <path d="M139 294 L104 286 M140 305 L104 306"/>
+              <path d="M381 294 L416 286 M380 305 L416 306"/>
+            </g>
+
+            <!-- blushing cheeks and little nose -->
+            <ellipse cx="178" cy="302" rx="22" ry="10.5" fill="var(--hero-blush, #ffb4c5)" opacity=".9"/>
+            <ellipse cx="342" cy="302" rx="22" ry="10.5" fill="var(--hero-blush, #ffb4c5)" opacity=".9"/>
+            <path d="M250 291 Q260 285 270 291 Q266 299 260 301 Q254 299 250 291Z" fill="#ff8ca3" stroke="#261e29" stroke-width="3.4" stroke-linejoin="round"/>
+            <path d="M260 301 v7 M260 308 q-8 11 -18 4 M260 308 q8 11 18 4" fill="none" stroke="#261e29" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- sleepy/watchful eyes when encrypting -->
+            <g class="face-locked">
+              <path d="M192 267 Q205 254 218 267" fill="none" stroke="#261e29" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M302 267 Q315 254 328 267" fill="none" stroke="#261e29" stroke-width="5.5" stroke-linecap="round"/>
+              <path d="M185 267 l-5 4 M335 267 l5 4" fill="none" stroke="#261e29" stroke-width="3.2" stroke-linecap="round"/>
+            </g>
+            <g class="face-unlocked">
+              <ellipse cx="205" cy="268" rx="14" ry="18" fill="#261e29"/>
+              <ellipse cx="315" cy="268" rx="14" ry="18" fill="#261e29"/>
+              <circle cx="200" cy="261" r="4.6" fill="#fffaf1"/>
+              <circle cx="310" cy="261" r="4.6" fill="#fffaf1"/>
+              <circle cx="210" cy="276" r="2" fill="#fffaf1"/>
+              <circle cx="320" cy="276" r="2" fill="#fffaf1"/>
+            </g>
+
+            <!-- keyhole emblem -->
+            <g class="keyhole">
+              <circle cx="260" cy="352" r="19" fill="var(--hero-keyhole, #31253a)" stroke="#261e29" stroke-width="4"/>
+              <path d="M253 356 L246 389 Q244 398 254 398 H266 Q276 398 274 389 L267 356 Z" fill="var(--hero-keyhole, #31253a)" stroke="#261e29" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="260" cy="351" r="5" fill="var(--hero-keyglint, #ffd15c)"/>
+              <path d="M260 359 v24" stroke="var(--hero-keyglint, #ffd15c)" stroke-width="4" stroke-linecap="round"/>
+            </g>
+
+            <!-- tiny heart charm -->
+            <g class="heart-charm" transform="translate(111 368) rotate(-12)">
+              <path d="M0 5 C -4 -4 -17 -2 -15 7 C -13 15 0 23 0 23 C 0 23 13 15 15 7 C 17 -2 4 -4 0 5Z" fill="var(--hero-bud, #ff9cb1)" stroke="#261e29" stroke-width="3.4" stroke-linejoin="round"/>
+            </g>
+          </svg>
+          <div class="hero-stamp" aria-hidden="true">
+            <span class="stamp-ring">NEKOSEAL · LOCAL ONLY · </span>
+            <strong>256<small>bit</small></strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STUDIO ============ -->
+    <section class="section wrap" id="studio" aria-labelledby="studio-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">— 01 / PLAYGROUND · 封印台</p>
+          <h2 id="studio-title"><span id="studio-title-main">给秘密，盖个猫印吧</span></h2>
+        </div>
+        <p class="section-lead" id="studio-intro">把想藏的话交给 NekoSeal：一句普通话，变成一串谁都能带走、却只有钥匙能打开的 Base64。整个过程都在这枚网页里完成。</p>
+      </div>
+
+      <div class="studio-shell" id="studio-shell">
+        <div class="studio-toolbar">
+          <div class="dir-tabs" role="tablist" aria-label="选择加解密方向">
+            <button class="dir-tab is-active" id="tab-encrypt" type="button" role="tab" aria-selected="true" data-direction-btn="encrypt">
+              <span class="tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true" focusable="false"><rect x="7" y="14" width="18" height="14" rx="5" fill="currentColor" stroke="#261e29" stroke-width="2.3"/><path d="M11 14v-3a5 5 0 0 1 10 0v3" stroke="#261e29" stroke-width="2.8" stroke-linecap="round"/><circle cx="16" cy="21" r="2.1" fill="#261e29"/><path d="M16 22v3" stroke="#261e29" stroke-width="2.2" stroke-linecap="round"/></svg>
+              </span>
+              <span class="tab-copy"><strong>封印</strong><small>明文 → 密文</small></span>
+            </button>
+            <button class="dir-tab" id="tab-decrypt" type="button" role="tab" aria-selected="false" data-direction-btn="decrypt">
+              <span class="tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true" focusable="false"><rect x="7" y="14" width="18" height="14" rx="5" fill="currentColor" stroke="#261e29" stroke-width="2.3"/><path d="M11 14v-3a5 5 0 0 1 10 0" stroke="#261e29" stroke-width="2.8" stroke-linecap="round"/><circle cx="16" cy="21" r="2.1" fill="#261e29"/><path d="M16 22v3" stroke="#261e29" stroke-width="2.2" stroke-linecap="round"/></svg>
+              </span>
+              <span class="tab-copy"><strong>解封</strong><small>密文 → 明文</small></span>
+            </button>
+          </div>
+
+          <label class="key-picker" id="encrypt-key-picker" for="key-select">
+            <span class="picker-label"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="10" r="3.2"/><path d="M10.2 10h7M14 10v3M17 10v2" stroke-linecap="round"/></svg>封印钥匙</span>
+            <select id="key-select" aria-label="选择用来封印的本机钥匙"></select>
+            <span class="picker-arrow" aria-hidden="true">⌄</span>
+          </label>
+          <div class="decrypt-key-note" id="decrypt-key-note" hidden>
+            <span class="note-spark" aria-hidden="true">✦</span>
+            <span>自动匹配密文头部里的 <code>key_id</code></span>
+          </div>
+
+          <button class="clear-btn" id="clear-btn" type="button" title="清空输入与结果">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12M8 6V4h4v2M6 6l.7 10h6.6L14 6M8.5 9v4M11.5 9v4"/></svg>
+            清空
+          </button>
+        </div>
+
+        <div class="studio-body">
+          <div class="io-pane input-pane" id="input-pane">
+            <div class="io-head">
+              <span class="io-title"><i class="io-dot" aria-hidden="true"></i><span id="input-label">明文 · 想说的话</span></span>
+              <span class="char-count" id="input-count">0 个字符</span>
+            </div>
+            <textarea id="io-input" rows="8" placeholder="在这里写下想藏起来的话…" spellcheck="false" autocomplete="off" autocapitalize="off" aria-labelledby="input-label" aria-describedby="input-bytes"></textarea>
+            <div class="io-foot">
+              <div class="examples" id="examples" aria-label="示例文本">
+                <span>或者试试</span>
+                <button class="example-chip" type="button" data-example="你好，猫猫！">你好，猫猫！</button>
+                <button class="example-chip" type="button" data-example="今晚的月亮，只想让你一个人知道。🌙">今晚的月亮…</button>
+                <button class="example-chip" type="button" data-example="Nya～">Nya～</button>
+              </div>
+              <span class="byte-hint" id="input-bytes">UTF-8 · 0 B</span>
+            </div>
+          </div>
+
+          <div class="flow-col" aria-hidden="true">
+            <span class="flow-line"></span>
+            <button class="seal-btn" id="action-btn" type="button" aria-label="封印这句话" title="封印（Ctrl + Enter）">
+              <svg class="icon-lock" viewBox="0 0 28 28" width="28" height="28" fill="none" aria-hidden="true" focusable="false"><rect x="5" y="12" width="18" height="13" rx="4.5" fill="currentColor" stroke="#261e29" stroke-width="2.3"/><path d="M9 12V9a5 5 0 0 1 10 0v3" stroke="#261e29" stroke-width="2.7" stroke-linecap="round"/><circle cx="14" cy="18" r="2" fill="#261e29"/><path d="M14 19.5v2.5" stroke="#261e29" stroke-width="2.1" stroke-linecap="round"/></svg>
+              <svg class="icon-unlock" viewBox="0 0 28 28" width="28" height="28" fill="none" aria-hidden="true" focusable="false"><rect x="5" y="12" width="18" height="13" rx="4.5" fill="currentColor" stroke="#261e29" stroke-width="2.3"/><path d="M9 12V9a5 5 0 0 1 10 0" stroke="#261e29" stroke-width="2.7" stroke-linecap="round"/><circle cx="14" cy="18" r="2" fill="#261e29"/><path d="M14 19.5v2.5" stroke="#261e29" stroke-width="2.1" stroke-linecap="round"/></svg>
+            </button>
+            <span class="action-caption" id="action-caption">点我封印</span>
+          </div>
+
+          <div class="io-pane output-pane" id="output-pane">
+            <div class="io-head">
+              <span class="io-title"><i class="io-dot" aria-hidden="true"></i><span id="output-label">密文 · Base64 信封</span></span>
+              <span class="char-count" id="output-count">0 个字符</span>
+            </div>
+            <div class="output-stage">
+              <textarea id="io-output" rows="8" readonly spellcheck="false" tabindex="-1" aria-label="处理结果" aria-live="polite"></textarea>
+              <div class="output-placeholder" id="output-placeholder">
+                <span class="placeholder-glyph" id="placeholder-glyph" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" width="56" height="56" fill="none" aria-hidden="true" focusable="false"><rect x="14" y="30" width="36" height="25" rx="9" fill="var(--ph-fill, #ffd15c)" stroke="#fff3e2" stroke-width="2.5"/><path d="M21 30v-7a11 11 0 0 1 22 0v7" stroke="#fff3e2" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="41" r="3.8" fill="#261e29"/><path d="M32 43v6" stroke="#261e29" stroke-width="3" stroke-linecap="round"/></svg>
+                </span>
+                <span class="placeholder-title" id="placeholder-title">秘密还没封印</span>
+                <span class="placeholder-hint" id="placeholder-hint">写下想说的话，再按下中间的小猫印。</span>
+                <button class="placeholder-action" id="placeholder-action" type="button" hidden></button>
+              </div>
+            </div>
+            <div class="io-foot output-foot">
+              <span class="status" id="status"><i aria-hidden="true"></i><span id="status-text">等待封印</span></span>
+              <button class="copy-btn" id="copy-output" type="button" disabled>
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M5 13H4.5A1.5 1.5 0 0 1 3 11.5v-7A1.5 1.5 0 0 1 4.5 3h7A1.5 1.5 0 0 1 13 4.5V5"/></svg>
+                <span id="copy-label">复制</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio-tip">
+          <span class="tip-tag">小贴士</span>
+          <span id="studio-tip-text">每次封印都会换一枚 12 字节随机 nonce。同一句话封印两次，密文也会长得不一样。</span>
+        </div>
+      </div>
+
+      <div class="raw-key-panel" id="raw-key-panel" hidden>
+        <div class="raw-key-copy">
+          <span class="raw-key-icon" aria-hidden="true">🗝</span>
+          <div>
+            <strong id="raw-key-title">这把钥匙不在本机</strong>
+            <p id="raw-key-help">如果这是别的设备封印的密文，可以临时输入它的 <code>raw_key</code>（64 位十六进制）。它只在本次解密时使用，不会写进钥匙圈。</p>
+          </div>
+        </div>
+        <div class="raw-key-form">
+          <label class="sr-only" for="raw-key-input">raw_key（64 位十六进制）</label>
+          <input id="raw-key-input" type="text" inputmode="latin" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" placeholder="粘贴 64 位十六进制 raw_key…">
+          <button class="btn btn-primary btn-small" id="raw-key-submit" type="button">用它解封</button>
+          <button class="text-btn" id="raw-key-cancel" type="button">收起</button>
+        </div>
+        <p class="field-error" id="raw-key-error" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <!-- ============ KEYRING ============ -->
+    <section class="section wrap" id="keyring" aria-labelledby="keyring-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">— 02 / KEYRING · 钥匙圈</p>
+          <h2 id="keyring-title">你的钥匙圈，只露指纹。</h2>
+        </div>
+        <p class="section-lead">每一把钥匙都是 <strong>32 字节系统级随机数</strong>，不能自己填，也不能改长短。生成时会第一次、也是最后一次展示 raw_key；之后本机只留下不可导出的密钥和 16 位指纹。</p>
+      </div>
+
+      <div class="keyring-bar">
+        <div class="keyring-summary">
+          <span class="key-count-badge" id="key-count">0 把钥匙</span>
+          <span class="keyring-sub">保存在这台设备 · 不会上传</span>
+        </div>
+        <button class="btn btn-primary new-key-btn" id="new-key-btn" type="button">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="10" r="3.2"/><path d="M10.2 10h7M14 10v3M17 10v2"/></svg>
+          生成一把新钥匙
+        </button>
+      </div>
+
+      <div class="vault-notice" id="vault-notice" role="status">
+        <span class="vault-notice-icon" aria-hidden="true">!</span>
+        <p id="vault-notice-text">正在准备本机钥匙圈…</p>
+      </div>
+
+      <div class="key-list" id="key-list" aria-live="polite"></div>
+    </section>
+
+    <!-- ============ ANATOMY ============ -->
+    <section class="section wrap" id="anatomy" aria-labelledby="anatomy-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">— 03 / ANATOMY · 拆解</p>
+          <h2 id="anatomy-title">一封密文，四层小秘密。</h2>
+        </div>
+        <p class="section-lead">你复制的那串 Base64 不是“伪加密”，而是一只装得整整齐齐的信封。原文只经过无损的 UTF-8 编码和 AES-256-GCM，任何一段都不靠糊弄。</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-no">STEP 01</span>
+          <h3><span class="step-index">①</span>原文写成 UTF-8 字节</h3>
+          <div class="step-demo" aria-hidden="true">
+            <span class="demo-large">Hi</span>
+            <span class="demo-arrow">→</span>
+            <span class="byte-chip c-nonce">48</span><span class="byte-chip c-secret">69</span>
+          </div>
+          <p>每个字符按 UTF-8 写成字节：英文字母占 1 个，常见汉字通常占 3 个，emoji 可能占 4 个。</p>
+        </article>
+        <article class="step-card">
+          <span class="step-no">STEP 02</span>
+          <h3><span class="step-index">②</span>给字节盖上 GCM 封印</h3>
+          <div class="step-demo" aria-hidden="true">
+            <span class="emoji-tile">🔑</span>
+            <span class="demo-plus">+</span>
+            <span class="byte-chip c-nonce">nonce</span>
+            <span class="demo-plus">+</span>
+            <span class="byte-chip c-secret">密文</span>
+            <span class="demo-plus">+</span>
+            <span class="byte-chip c-tag">tag</span>
+          </div>
+          <p>AES-256-GCM 用 256 位密钥和每次重抽的 12 字节 nonce 加密数据，再附上 16 字节认证标签。改一个 bit，开锁就会失败。</p>
+        </article>
+        <article class="step-card">
+          <span class="step-no">STEP 03</span>
+          <h3><span class="step-index">③</span>装进 Base64 信封</h3>
+          <div class="step-demo step-demo-code" aria-hidden="true">
+            <span class="mini-field c-key">key_id<small>4 B</small></span>
+            <span class="mini-field c-nonce">nonce<small>12 B</small></span>
+            <span class="mini-field c-secret">密文<small>N B</small></span>
+            <span class="mini-field c-tag">tag<small>16 B</small></span>
+          </div>
+          <p>把 4 字节大端 key_id 放在最前面，整包转成 Base64。key_id 只是寻钥匙的编号，不会泄露 raw_key；解码时用它来匹配钥匙。</p>
+        </article>
+      </div>
+
+      <div class="anatomy-board" id="anatomy-board">
+        <div class="board-head">
+          <div>
+            <p class="board-kicker">LIVE ENVELOPE · 信封解剖</p>
+            <h3>这串字符里，藏着什么？</h3>
+          </div>
+          <p class="board-summary" id="anatomy-summary">等你封印或解封一条消息</p>
+        </div>
+        <div class="anatomy-empty" id="anatomy-empty">
+          <span class="anatomy-empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="46" height="46" fill="none" aria-hidden="true" focusable="false"><rect x="11" y="25" width="42" height="29" rx="10" stroke="#d6c3dc" stroke-width="3"/><path d="M20 25v-7a12 12 0 0 1 24 0v7" stroke="#d6c3dc" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="38" r="4" fill="#ff8fae"/><path d="M32 41v6" stroke="#ff8fae" stroke-width="3" stroke-linecap="round"/></svg>
+          </span>
+          <div><strong>这里还空空的</strong><span>去上面的封印台处理一条消息，它的 key_id、nonce、密文和 tag 会立刻在这里排排坐。</span></div>
+        </div>
+        <div class="anatomy-content" id="anatomy-content" hidden>
+          <p class="anatomy-source" id="anatomy-source"></p>
+          <div class="segment-bar" id="segment-bar" aria-hidden="true"></div>
+          <div class="segment-cards" id="segment-cards"></div>
+          <p class="anatomy-foot" id="anatomy-foot"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REFERENCE ============ -->
+    <section class="section wrap" id="reference" aria-labelledby="reference-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">— 04 / FIELD NOTES · 速查</p>
+          <h2 id="reference-title">猫猫守密小抄。</h2>
+        </div>
+        <p class="section-lead">不用背公式。记住信封里装了什么、哪些事不能忘，以及打不开时该从哪里查起就够了。</p>
+      </div>
+
+      <div class="reference-grid">
+        <article class="ref-card">
+          <header class="ref-head"><h3>信封的固定尺寸</h3><span class="ref-tag">wire format</span></header>
+          <ul class="field-list">
+            <li><span class="field-icon c-key">ID</span><div><strong>key_id <small>4 字节 · 大端</small></strong><p>决定用哪一把钥匙；跟随信封一起走，不是秘密。</p></div></li>
+            <li><span class="field-icon c-nonce">N</span><div><strong>nonce <small>12 字节</small></strong><p>每次加密都重新随机，同一句话也不会复用。</p></div></li>
+            <li><span class="field-icon c-secret">✦</span><div><strong>ciphertext <small>N 字节</small></strong><p>UTF-8 明文的 AES-256-GCM 密文，长度与原文字节数相同。</p></div></li>
+            <li><span class="field-icon c-tag">✓</span><div><strong>tag <small>16 字节</small></strong><p>认证标签。密文或 tag 被改动，解密就会报认证失败。</p></div></li>
+          </ul>
+          <div class="ref-formula"><span>整串信封</span><code>Base64(key_id ‖ nonce ‖ ciphertext ‖ tag)</code></div>
+        </article>
+
+        <article class="ref-card">
+          <header class="ref-head"><h3>三件不要忘的小事</h3><span class="ref-tag">remember</span></header>
+          <ul class="tip-list">
+            <li><span class="tip-emoji yellow">🎲</span><div><strong>钥匙永远是随机的</strong><p>32 字节来自系统 CSPRNG，不能自定义，也不支持密码口令。</p></div></li>
+            <li><span class="tip-emoji pink">🎭</span><div><strong>同一句话，密文不同</strong><p>这是随机 nonce 在保护你，不是出了 bug；它们都能用同一钥匙解开。</p></div></li>
+            <li><span class="tip-emoji mint">🧷</span><div><strong>raw_key 只展示一次</strong><p>没有找回、没有后门、没有服务器备份。丢了钥匙，原文就真的回不来了。</p></div></li>
+          </ul>
+          <div class="ref-note">想换设备解封？带上密文串，再加上当初抄好的 64 位十六进制 raw_key。</div>
+        </article>
+
+        <article class="ref-card">
+          <header class="ref-head"><h3>打不开时，对号入座</h3><span class="ref-tag">troubleshoot</span></header>
+          <ul class="error-list">
+            <li><span class="err-code">BASE64</span><div><strong>“看不懂这封信”</strong><p>混进了非 Base64 字符，或复制时缺了结尾的 =。</p></div></li>
+            <li><span class="err-code">TOO SHORT</span><div><strong>“信封太短”</strong><p>至少要有 4 + 12 + 16 = 32 字节；大概率是没复制完整。</p></div></li>
+            <li><span class="err-code">KEY MISSING</span><div><strong>“找不到这把钥匙”</strong><p>key_id 不在本机钥匙圈。用 raw_key 手动解封，或换回原来的设备。</p></div></li>
+            <li><span class="err-code">AUTH FAILED</span><div><strong>“认证失败”</strong><p>钥匙不对，或者密文 / nonce / tag 被改动过；GCM 不会放出半个字。</p></div></li>
+          </ul>
+          <div class="ref-stamp">AES-256-GCM · 12 B nonce · 16 B tag</div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-main">
+      <div class="footer-copy">
+        <a class="brand footer-brand" href="#top" aria-label="回到 NekoSeal 首页">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="24" height="24" focusable="false" aria-hidden="true"><path d="M5 16V9.5L11.5 13.4A13 13 0 0 1 18 12a13 13 0 0 1 6.5 1.4L31 9.5V16c1.3 2 2 4.2 2 6.7C33 29 26.5 33 18 33S3 29 3 22.7C3 20.2 3.7 18 5 16Z" fill="currentColor" stroke="#261e29" stroke-width="2.4" stroke-linejoin="round"/><path d="M11 24.5c0-4.4 3.1-7.6 7-7.6s7 3.2 7 7.6c0 2.3-1.8 3.8-3.5 3.8s-2.5-1.4-3.5-1.4-1.8 1.4-3.5 1.4S11 26.8 11 24.5Z" fill="#261e29"/></svg>
+          </span>
+          <span class="brand-name">Neko<em>Seal</em></span>
+          <span class="brand-ver">v1.0</span>
+        </a>
+        <p>一只住在浏览器里的猫猫保险箱。<br>用 Web Crypto 做真正的 AES-256-GCM；原文与 raw_key 都不会离开这台设备。</p>
+      </div>
+      <a class="back-top" href="#top">回到顶部 <span aria-hidden="true">↑</span></a>
+    </div>
+    <div class="wrap footer-fine"><span>NEKOSEAL · 极简无损加密器</span><span>没有服务器，所以也没有人能替你找回钥匙。</span></div>
+  </footer>
+
+  <!-- ============ ONE-TIME KEY MODAL ============ -->
+  <div class="modal-layer" id="key-modal" hidden>
+    <div class="modal-backdrop" data-modal-close="key"></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="new-key-title" aria-describedby="new-key-desc">
+      <button class="modal-x" id="key-modal-x" type="button" aria-label="关闭并收起 raw_key">×</button>
+      <div class="modal-medal" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="54" height="54" fill="none" aria-hidden="true" focusable="false"><circle cx="24" cy="28" r="12" fill="#ffd15c" stroke="#261e29" stroke-width="3.5"/><circle cx="24" cy="28" r="4.5" fill="#261e29"/><path d="M32 34l18 18M42 44l6-6M46 48l6-6" stroke="#261e29" stroke-width="5" stroke-linecap="round"/></svg>
+      </div>
+      <p class="modal-kicker">NEW KEY · 仅此一次</p>
+      <h2 id="new-key-title">你的新钥匙出生啦！</h2>
+      <p class="modal-desc" id="new-key-desc"><code>raw_key</code> 只会在这里出现一次。请把它抄到只有你知道的安全地方；关掉这扇窗后，本机也只认指纹。</p>
+      <div class="one-time-key">
+        <div class="one-time-meta">
+          <span>钥匙编号 <strong id="new-key-id">#1</strong></span>
+          <span>指纹 <code id="new-key-fp">—</code></span>
+        </div>
+        <div class="raw-key-box">
+          <span class="raw-key-caption">raw_key · 256 bit · hex</span>
+          <code id="raw-key-value" aria-label="新密钥的 raw_key"></code>
+        </div>
+        <button class="copy-raw-btn" id="copy-raw-key" type="button">
+          <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M5 13H4.5A1.5 1.5 0 0 1 3 11.5v-7A1.5 1.5 0 0 1 4.5 3h7A1.5 1.5 0 0 1 13 4.5V5"/></svg>
+          <span id="copy-raw-label">复制 raw_key</span>
+        </button>
+      </div>
+      <div class="modal-warning"><span aria-hidden="true">⚠</span><p>没有找回渠道，也没有后门。如果没保存 raw_key，清除浏览器站点数据或换设备后，这把钥匙就真的不在了。</p></div>
+      <button class="btn btn-primary modal-done" id="key-modal-done" type="button">我已经抄好了，收进钥匙圈</button>
+      <p class="modal-footnote" id="key-modal-footnote">关闭后 raw_key 会立即从页面上抹掉，不会保存在网页里。</p>
+    </section>
+  </div>
+
+  <!-- ============ DELETE MODAL ============ -->
+  <div class="modal-layer" id="delete-modal" hidden>
+    <div class="modal-backdrop" data-modal-close="delete"></div>
+    <section class="modal-card delete-card" role="alertdialog" aria-modal="true" aria-labelledby="delete-title" aria-describedby="delete-desc">
+      <div class="modal-medal danger-medal" aria-hidden="true">🗑</div>
+      <p class="modal-kicker">REMOVE KEY · 不可撤销</p>
+      <h2 id="delete-title">要取下这把钥匙吗？</h2>
+      <p class="modal-desc" id="delete-desc"></p>
+      <div class="delete-actions">
+        <button class="btn btn-ghost" id="delete-cancel" type="button">再想想</button>
+        <button class="btn btn-danger" id="delete-confirm" type="button">确认移除</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript-note">NekoSeal 需要启用 JavaScript 才能调用浏览器内置的 Web Crypto 完成加密与解密。</div>
+  </noscript>
+</body>
+</html>
